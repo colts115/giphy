@@ -2680,3 +2680,12 @@ const api_endpoint = {
     "offset": 0
   }
 }
+async function getImages(){
+    const response = await fetch(api_endpoint);
+    const data = await response.json();
+    const images = data.data.map(gif => gif.images.original.url);
+
+    console.log(images);
+    return images
+}
+
